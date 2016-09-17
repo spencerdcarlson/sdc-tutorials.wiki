@@ -1,1 +1,1 @@
-"Encryption is the process of encoding messages or information in such a way that only authorized parties can read it."[[1](https://en.wikipedia.org/wiki/Encryption)]
+"Encryption is the process of encoding messages or information in such a way that only authorized parties can read it." [[1]](https://en.wikipedia.org/wiki/Encryption)
