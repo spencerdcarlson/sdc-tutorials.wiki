@@ -1,3 +1,3 @@
-*" **Encryption** is the process of encoding messages or information in such a way that only authorized parties can read it"* [[1](https://en.wikipedia.org/wiki/Encryption)]. A basic example is the Cesar Cypher. Computers use encryption to perform daily tasks such as sending credit card information across the web. 
+_"**Encryption** is the process of encoding messages or information in such a way that only authorized parties can read it"_ [[1](https://en.wikipedia.org/wiki/Encryption)]. A basic example is the Cesar Cypher. Computers use encryption to perform daily tasks such as sending credit card information across the web. 
 
 This [Encryption and public keys](https://www.khanacademy.org/computing/computer-science/internet-intro/internet-works-intro/v/the-internet-encryption-and-public-keys) Khan Academy video is a good basic overview of how computers use encryption.
