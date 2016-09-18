@@ -322,6 +322,8 @@ We now know that alice created the checksum file and that and that lice-author.t
   * **subkey:**   a public/private key associated to the master key pair. GnuPG uses the master for signing and the subkey for encryption. 
 * Other
 
+// TODO separate the content of this page into two pages. 1 - explaining GPG , 2 - pure tutorial of sending messages
+
 *Extra Links*
 * [Encryption and public keys](https://www.khanacademy.org/computing/computer-science/internet-intro/internet-works-intro/v/the-internet-encryption-and-public-keys) - Khan Academy video is a basic overview of how computers use encryption.
 * [Anatomy of a GPG Key](https://davesteele.github.io/gpg/2014/09/20/anatomy-of-a-gpg-key/) by Dave Steele
