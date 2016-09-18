@@ -57,15 +57,53 @@ Key generation may take some time. After your keys are generated, you can see th
     # uid                  "Bob Marley" <bob@gmail.com>
     # sub   2048R/C60639C2 2016-09-17 [expires: 2017-09-17]
 
-You can also display the full user id which is helpful when possible id collisions
+### keyring list-keys output
+The first line is the path an encrypted file that holds the basic keyring information. Let's decrypt it and look inside
+
+    bob@host ~ $ cp /home/bob/.gnupg/pubring.gpg ~/Desktop/pubring.gpg    # make a copy and move it to the Bob's Desktop
+    bob@host ~/Desktop $ gpg pubring.gpg > pubring                        # decrypt pubring.gpg and save the output to a new file (pubring)
+    bob@host ~/Desktop $ cat purring                                      # print out the contents of the file
+    # pub  2048R/D89AD723 2016-09-17 "Bob Marley" <bob@gmail.com>
+    # sub  2048R/C60639C2 2016-09-17 [expires: 2017-09-17]
+
+The files are basically the same `--list-keys` output is just in a more _reader friendly_ version. 
+
+Lets look at the other contents of the `--list-keys` output. `pub` is short hand for public, meaning that the information on this line is related to a public public/private key pair (only the public key in the pair is actually public, private keys are never shared). This _public_ key pair is also known as the _master key_. `2048R` `2048` is the length of the key in bits (1s and 0s). Remember that was the first question answered when generating the keys. The `R` is the type of encryption algorithm which is short for `RSA`or Rivest Shamir and Adleman (The surnames of the men who created the algorithm). The encryption type was also part of the first question answered. `D89AD723` is the _keyid_. The keyid is a hexadecimal number that uniquely identifies a public/private key set. The true keyid is known as the key _fingerprint_ which is 160 bits (40 Hex values). The last 8 hex values of the fingerprint are shown as an alias to the _fingerprint_. The last 16 hex values is the keyid in "LONG" version. The fingerprint, keyid, and keyid LONG are all alias. Lastly is the day the key was created followed by the key expiration date. `uid` means that this line of the file describes a user associated to the public key on the line above it. `"Bob Marley"` is the user's name and `<bob@gmail.com>` is the users email. A _master key_ can have multiple users associated to it, this would result in multiple `uid` rows. `sub` is short for subkey and indicates that the contents on this line are related to a public/private subkey pair which is associated to the _master key_ above it. The file format for a subkey row is the same as that for a public key:
     
-    bob@host ~ $ gpg --list-keys --keyid-format LONG
+    [keytype]   [bits][encryption]/[keyid] [create date] [expiration date]
+    uid                  [user name] [user email]
+    # ... it is possible have multiple uid row entries associated to the same public key 
+    [keytype]   [bits][encryption]/[keyid] [create date] [expiration date]
+    # multiple public keys will be separated by a space
+
+#### --list-keys output summary
+* **/home/bob/.gnupg/pubring.gpg** - encrypted file with keyring information
+* **pub**                          - public key
+* **2048R**                        - key bit length (2048) and encryption type (RSA)
+* **D89AD723**                     - public key keyid (8 Hex version)
+* **2016-09-17**                   - key create date
+* **[expires: 2017-09-17]**        - key expiration date
+* **uid**                          - short for user id
+* **"Bob Marley"**                 - userid 
+* **\<bob@gmail.com\>**            - user email
+* **sub**                          - subkey
+* **C60639C2**                     - subkey keyid
+ 
+### Keyid details
+    bob@host ~ $ gpg --list-keys --keyid-format LONG # lists the keys in LONG format
+    bob@host ~ $ gpg --fingerprint bob               # Lists a user's 160 bit key fingerprint 
+
+
 
 
 ## Glossary
 * **GPG**
   * **keyrings:** a local database which stores GnuPG keys
+  * **subkey:**   a public/private key associated to the master key pair. GnuPG uses the master for signing and the subkey for encryption. 
 * Other
 
 *Extra Links*
 * [Encryption and public keys](https://www.khanacademy.org/computing/computer-science/internet-intro/internet-works-intro/v/the-internet-encryption-and-public-keys) - Khan Academy video is a basic overview of how computers use encryption.
+* [Anatomy of a GPG Key](https://davesteele.github.io/gpg/2014/09/20/anatomy-of-a-gpg-key/) by Dave Steele
+* [OpenPGP Best Practices](https://riseup.net/en/security/message-security/openpgp/best-practices#openpgp-key-checks)
+* [Creating the Perfect GPG Keypair](https://alexcabal.com/creating-the-perfect-gpg-keypair/)
