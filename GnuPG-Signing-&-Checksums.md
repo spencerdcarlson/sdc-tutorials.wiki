@@ -1,7 +1,10 @@
-#### Signing checksum files to verify untampered software
-Another useful tool is to sign an unencrypted file to verify authorship. This is a common practice used when distributing software. 
-1. create a checksum file
-2. sign the checksum file
+# Signing checksum files
+GnuPG can be used to _sign_ files. Signing a file with GnuPG serves the same purpose of signing a legal document -- attaching your identity to a file. The definition or structure of digital signatures is defined and maintained by OpenPGP in [RFC4880 5.2.3](https://tools.ietf.org/html/rfc4880#page-24). Digital signatures use your private key to asymmetrically encrypt a hash which can then be decrypted by someone who has access to your public key. To sign a file, GnuPG generates a hash of the file's bites and the sender's private key. The recipient attempts to create the same hash using the sender's public key, if the two hashes are the same then the signature is accurate. 
+
+ This is a common practice used when distributing software. 
+
+1. create a checksum file 
+2. sign the checksum file 
 3. distribute both the software and the checksum file
 
 If the checksum verification passes, then recipients know that your software has not been modified. If the checksum file is singed by you, then recipients know that it is the correct checksum file for the distributed software.
