@@ -55,6 +55,8 @@ This is possible because the information is stored at the bit level and 4, 2, an
 
 To interpret the _mode_ parameter, the `chmod` program only needs to know the values of the bits in the 1st, 2nd, and 3rd positions.
 
+## Bitwise _and_ (&) Example 
+
     #include <stdio.h>
     int main(){
       int mode = 7; // try 6 (r+w), 3 (w+e), and 5 (r+e)
@@ -69,38 +71,3 @@ To interpret the _mode_ parameter, the `chmod` program only needs to know the va
       if(e)
         printf("e = %d\n", e);
     }
-
-
-Example program
-
-    #include <stdio.h>
-    #include <stdlib.h>
-    #include <time.h>
-
-    int get_rand(int limit);
-
-    int main()
-    {
-        int hex = 0x8;
-        int rand = get_rand(100);
-        int has_1_bit = !!( rand & hex);
-        if( has_1_bit )
-        {
-            printf("%d has a 1 bit in the 4th bit position\n", rand);
-        }
-        else
-        {
-            printf("%d does NOT have a 1 bit in the 4th bit position\n", rand);
-        }
-        return 0;
-    }
-    
-    int get_rand(int limit)
-    {
-        time_t t;
-        srand((unsigned) time(&t));
-        return rand() % limit;
-    }
-
-
-Lets try an practical example. Is a random (rand) number 4 or more bits long?
