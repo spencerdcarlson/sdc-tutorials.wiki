@@ -6,10 +6,10 @@ This is easily accomplished using the _bitwise AND_ operator (`&`) and a [power 
 ## Hexedcimal 
 | bits pos  | Dec   | Hex   | binary	         |
 |-----------|-------|-------|--------------------|
-| 1  	    |     1 | 0x1   | 0000 0000 000**1** |
-| 2  	    |     2 | 0x2   | 0000 0000 00**1**0 |
-| 3  	    |     4 | 0x4   | 0000 0000 0**1**00 |
-| 4  	    |     8 | 0x8   | 0000 0000 **1**000 |
+| 1  	    |     1 | 0x01  | 0000 0000 000**1** |
+| 2  	    |     2 | 0x02  | 0000 0000 00**1**0 |
+| 3  	    |     4 | 0x04  | 0000 0000 0**1**00 |
+| 4  	    |     8 | 0x08  | 0000 0000 **1**000 |
 | 5  	    |    16 | 0x10  | 0000 000**1** 0000 |
 | 6  	    |    32 | 0x20  | 0000 00**1**0 0000 |
 | 7  	    |    64 | 0x40  | 0000 0**1**00 0000 |
@@ -43,11 +43,11 @@ To specify the permissions for a user, you add the numbers corresponding to each
 * r+x = 5 
 * r+w+x = 7
 
-The mode parameter consist of four digits where each digit is a summation of the permission types (_0777_ or _0666_). The last three digits of the mode parameter designate the permissions for User (u), Group (g), and All (o or a) respectively. Run the following command (really, run it!) to create a new file with 066 permissions then set the permissions to `r+w+x (0777)` for the User, Group, and All:
+The mode parameter consist of four digits where each digit is a summation of the permission types (_0644_ or _0777_). The last three digits of the mode parameter designate the permissions for User (u), Group (g), and All (o or a) respectively. Run the following command (really, run it!) to create a new file with 0644 permissions then set the permissions to `r+w+x (0777)` for the User, Group, and All:
 
     $ touch newfile.txt && ls -ltr | grep newfile && chmod 0777 newfile.txt && ls -ltr | grep newfile # create a file with 0666 permissions and change it to 077
 
-Storing multiple _yes and no_ information each one of these digits is possible because the information is stored at the bit level. 4, 2, and 1 each only have one `1` bit in unique locations. This ensures that when addition is performed the bits contextual meaning stays true.
+Storing multiple _yes and no_ information each one of these digits is possible because the information is stored at the bit level. 1, 2, and 4 are _powers of two_ and each only have one `1` bit in a unique location. This ensures that when the _bitwise AND_ operation is performed the bits contextual meaning stays true.
 
      100 | 4 | read
      010 | 2 | write
@@ -61,16 +61,16 @@ To interpret the _mode_ parameter, the `chmod` program only needs to know the va
 
     #include <stdio.h>
     int main(){
-      int mode = 7; // try 6 (r+w), 3 (w+e), and 5 (r+e)
+      int mode = 7; // try 6 (r+w), 3 (w+x), and 5 (r+x)
       int r = !!(mode & 0x04);
       int w = !!(mode & 0x02);
-      int e = !!(mode & 0x01);
+      int x = !!(mode & 0x01);
 
       if(r)
         printf("r = %d\n", r);
       if(w)
         printf("w = %d\n", w);
-      if(e)
+      if(x)
         printf("e = %d\n", e);
     }
 
