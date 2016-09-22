@@ -18,14 +18,14 @@ This is easily accomplished using the _bitwise and_ operator (`&`) and hexadecim
 
 _NOTE: The decimal equivalencies of table values is 1, 2, 4, 8, 16, 32, 64, 128, 256 respectively_ 
 
-What happens when we _bitwise add_ (`&`) these numbers to a given number? Lets try a few different numbers (0, 2, 8, 10, 17, 25) with `0x8`.
+What happens when we _bitwise and_ (`&`) one of these hex numbers to another number? Lets try a few different numbers (0, 2, 8, 10, 17, 25) with `0x8`.
 
     0000 (0)    0010 (2)    1000 (8)    1010 (10)   0001 0001 (17)   0001 1001 (25)  | (dec)
     1000 (0x8)  1000 (0x8)  1000 (0x8)  1000 (0x8)  0000 1000 (0x8)  0000 1000 (0x8) | (hex)
     ----------  ----------  ----------  ----------  ---------------  --------------- | -----
     0000 (0)    0000 (0)    1000 (8)    1000 (8)    0000 0000 (0)    0000 1000 (8)   | (dec)
 
-_Note: Starting from the top row to the bottom, the parenthesis show the binary number in base 10, Hex, and base 10. (see the far right column above)_
+_NOTE: Starting from the top row to the bottom, the parenthesis show the binary number in base 10, Hex, and base 10. (see the far right column above)_
 
 From the above examples we can see that when you _bitwise and_ (`&`) any given number to `0x08` the result will either be `0` or `8`. If the given number has a `1` bit in the 4th bit position (`1000`) then the result will be 8 otherwise the result is 0. To find out if a number has a `1` bit in the x position, simply _bitwise and_ the number with the correct hex value from the table.
 
