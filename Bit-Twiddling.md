@@ -45,7 +45,11 @@ To specify the permissions for a user, you add the numbers corresponding to each
 
 The mode parameter consist of four digits where each digit is a summation of the permission types (_0644_ or _0777_). The last three digits of the mode parameter designate the permissions for User (u), Group (g), and All (o or a) respectively. Run the following command (really, run it!) to create a new file with 0644 permissions then set the permissions to `r+w+x (0777)` for the User, Group, and All:
 
-    $ touch newfile.txt && ls -ltr | grep newfile && chmod 0777 newfile.txt && ls -ltr | grep newfile # create a file with 0666 permissions and change it to 077
+    $ touch newfile.txt && ls -ltr | grep newfile \
+    && chmod 0777 newfile.txt && \
+    ls -ltr | grep newfile && rm newfile.txt 
+
+_NOTE: The above command creates an empty file (newfile.txt) with 0644 permissions, changes the file's permissions to 0777, and then deletes the file. Notice how 0777 is passed to the chmod command as the mode parameter._
 
 Storing multiple _yes and no_ information each one of these digits is possible because the information is stored at the bit level. 1, 2, and 4 are _powers of two_ and each only have one `1` bit in a unique location. This ensures that when the _bitwise AND_ operation is performed the bits contextual meaning stays true.
 
