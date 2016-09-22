@@ -72,3 +72,9 @@ To interpret the _mode_ parameter, the `chmod` program only needs to know the va
       if(e)
         printf("e = %d\n", e);
     }
+
+Save the above code to a file called `perm.c` and run `$ sudo gcc perm.c -o perm && ./perm` in a bash shell to compile and run file.
+
+##Links
+* [Using bit operators by Carl Burch, Hendrix College](http://www.toves.org/books/bitops/)
+* [Unix Standard Operating System Interface and Environment Definition - IEEE Std 1003.1, 2004 Edition](http://pubs.opengroup.org/onlinepubs/009695399/toc.htm) - See the `stat` command and \<sys/stat.h\> file
