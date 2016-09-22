@@ -19,10 +19,10 @@ _Note: The decimal values in this table are 1, 2, 4, 8, 16, 32, 64, 128, 256_
 
 What happens when we _bitwise add_ (`&`) these numbers to a given number? Lets try a few different numbers (0, 2, 8, 10, 17, 25) with `0x8`.
 
-    0000 (0)    0010 (2)    1000 (8)    1010 (10)   0001 0001 (17)   0001 1001 (25)  | (decimal)
-    1000 (0x8)  1000 (0x8)  1000 (0x8)  1000 (0x8)  0000 1000 (0x8)  0000 1000 (0x8) | (hex)
-    ----------  ----------  ----------  ----------  ---------------  --------------- | ---------
-    0000 (0)    0000 (0)    1000 (8)    1000 (8)    0000 0000 (0)    0000 1000 (8)   | (decimal)
+    0000 (0)   0010 (2)   1000 (8)   1010 (10)  0001 0001 (17)  0001 1001 (25)  | (dec)
+    1000 (0x8) 1000 (0x8) 1000 (0x8) 1000 (0x8) 0000 1000 (0x8) 0000 1000 (0x8) | (hex)
+    ---------- ---------- ---------- ---------- --------------- --------------- | -----
+    0000 (0)   0000 (0)   1000 (8)   1000 (8)   0000 0000 (0)   0000 1000 (8)   | (dec)
 
 _Starting from the top row to the bottom, the parenthesis show the binary number in base 10, Hex, and base 10. (see the far right column above)_
 
