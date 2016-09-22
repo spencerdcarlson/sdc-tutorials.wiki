@@ -1,7 +1,7 @@
 ## Bitwise AND Operator (&)
 **Problem:** _Determine if a given number has a `1` bit or a `0` bit at a given bit position._
 
-This is easily accomplished using the _bitwise AND_ operator (`&`) and a [power of two](https://en.wikipedia.org/wiki/Power_of_two). A _power of two_ is any number result of 2<sup>n</sup> where _n_ is only positive integers (1, 2, 4, 6, 8, 16, etc). Power of two numbers are special because, they contain only a single `1` bit. To solve our problem we need to know which hexadecimal number will work for the bit position we are looking for.
+This is easily accomplished using the _bitwise AND_ operator (`&`) and a [power of two](https://en.wikipedia.org/wiki/Power_of_two). A _power of two_ is any 2<sup>n</sup> number where _n_ can only be positive integers (2<sup>1</sup> = **2**, 2<sup>2</sup> = **4**, 2<sup>3</sup> = **8**, etc). Power of two numbers are useful because, they contain only a single `1` bit. To solve our problem we need to know which hexadecimal number will work for the bit position we are looking for.
 
 ## Hexedcimal 
 | bits pos  | Dec   | Hex   | binary	         |
@@ -17,7 +17,9 @@ This is easily accomplished using the _bitwise AND_ operator (`&`) and a [power 
 | 9  	    |   256 | 0x100 | 000**1** 0000 0000 |
 
 
-What happens when we _bitwise AND_ (`&`) one of these hex numbers to another number? Lets try a few different numbers (0, 2, 8, 10, 17, 25) with `0x8`. To _bitwise AND_ two numbers you compare the bits at the same position, if and only if both bits are `1` then the resulting bit is `1` otherwise the result is a `0`.
+Lets assume we are solving for the 4th bit position (`0x08`). What happens when we _bitwise AND_ (`&`) `0x08` to other number? Lets try a few different ones (0, 2, 8, 10, 17, 25). 
+
+To _bitwise AND_ two numbers you compare the bits at the same position, if and only if both bits are `1s` then the resulting bit is also a `1`, otherwise the result is a `0`.
 
     0000 (0)    0010 (2)    1000 (8)    1010 (10)   0001 0001 (17)   0001 1001 (25)  | (dec)
     1000 (0x8)  1000 (0x8)  1000 (0x8)  1000 (0x8)  0000 1000 (0x8)  0000 1000 (0x8) | (hex)
