@@ -1,3 +1,4 @@
+## Bitwise and Operator (&)
 Problem: Determine if a given number has a `1` bit or a `0` bit at the x bit position.
 
 This is easily accomplished using the _bitwise and_ operator (`&`) and hexadecimal numbers that contain only a single `1` bit at the correct location. Here is a table of useful hex values:
@@ -15,7 +16,7 @@ This is easily accomplished using the _bitwise and_ operator (`&`) and hexadecim
 | 8  	    | 0x80  | 0000 **1**000 0000 |
 | 9  	    | 0x100 | 000**1** 0000 0000 |
 
-_Note: The decimal values in this table are 1, 2, 4, 8, 16, 32, 64, 128, 256_
+_NOTE: The decimal equivalencies of table values is 1, 2, 4, 8, 16, 32, 64, 128, 256 respectively_ 
 
 What happens when we _bitwise add_ (`&`) these numbers to a given number? Lets try a few different numbers (0, 2, 8, 10, 17, 25) with `0x8`.
 
